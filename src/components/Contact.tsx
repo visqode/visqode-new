@@ -14,6 +14,7 @@ const Contact = () => {
           className="text-center mb-16"
         >
           <h2 className="heading-lg">LET'S CONNECT</h2>
+          <p className="text-text-inverse/60 mt-4">visqode@gmail.com</p>
         </motion.div>
 
         <motion.form
@@ -56,7 +57,7 @@ const Contact = () => {
             type="submit"
             className="w-full flex items-center justify-center gap-3 py-4 bg-text-inverse text-surface-dark rounded-full font-medium transition-all duration-300 mt-8"
           >
-            <span>BOOK A CALL</span>
+            <span>GET IN TOUCH</span>
             <span className="w-8 h-8 rounded-full bg-surface-dark flex items-center justify-center">
               <FontAwesomeIcon icon={faArrowRight} className="w-4 h-4 text-text-inverse" />
             </span>

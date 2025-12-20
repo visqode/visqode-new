@@ -6,15 +6,14 @@ import asteriskIcon from '@/assets/icon-asterisk.png';
 import plusIcon from '@/assets/icon-plus.png';
 
 const serviceTags = [
-  'SaaS',
-  'eCommerce',
-  'Cloud Computing',
-  'AI Solutions',
-  'Blockchain Technology',
-  'Mobile Apps',
-  'Data Analytics',
-  'Cybersecurity Services',
-  'Remote Work Tools',
+  'Video Editing',
+  'Motion Graphics',
+  'Brand Identity',
+  'UI/UX Design',
+  'Creative Direction',
+  'Visual Storytelling',
+  'Content Creation',
+  'Digital Art',
 ];
 
 const Hero = () => {
@@ -61,7 +60,7 @@ const Hero = () => {
             >
               <motion.div variants={itemVariants}>
                 <h1 className="text-5xl md:text-6xl lg:text-7xl font-light leading-[0.95] tracking-tight text-text-primary mb-4">
-                  Lustra
+                  Visqode
                   <br />
                   Studio
                 </h1>
@@ -72,7 +71,7 @@ const Hero = () => {
               </motion.div>
 
               <motion.p variants={itemVariants} className="text-xs font-normal uppercase tracking-widest text-text-secondary mb-6">
-                Provided by Lustra
+                Creative Studio
               </motion.p>
 
               <motion.div variants={itemVariants} className="flex flex-wrap gap-2">
@@ -111,7 +110,7 @@ const Hero = () => {
           className="container py-16 md:py-24"
         >
           <p className="text-3xl md:text-4xl lg:text-5xl font-light leading-tight tracking-tight text-text-inverse max-w-4xl italic">
-            Building something that is bigger than ourselves and to create tools and products that will have a global impact, for good.
+            Crafting visual experiences that captivate, inspire, and drive meaningful connections between brands and their audiences.
           </p>
           
           <motion.div 

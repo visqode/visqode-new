@@ -1,35 +1,36 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCheck, faLaptop, faUsers, faChartLine } from '@fortawesome/free-solid-svg-icons';
+import { faVideo, faPaintBrush, faBullhorn, faChartLine } from '@fortawesome/free-solid-svg-icons';
 
 const categories = [
   {
-    id: 'services',
-    icon: faCheck,
-    label: 'SERVICES',
-    title: 'Marketing',
-    description: 'Comprehensive digital marketing solutions designed to connect with your ideal audience effortlessly. We pinpoint weaknesses in your existing marketing approach and advise you on necessary improvements and our methods to implement them—before you even sign the contract.',
+    id: 'video',
+    icon: faVideo,
+    label: 'VIDEO',
+    title: 'Video Editing',
+    description: 'Professional video production and editing that transforms raw footage into compelling visual stories. From social media content to commercial productions, we bring your vision to life.',
   },
   {
-    id: 'technology',
-    icon: faLaptop,
-    label: 'TECHNOLOGY',
-    title: 'Reports',
-    description: 'Obtain tailored reports for every team member, leverage real-time adjustments in digital strategy driven by machine learning, and excel in your field with the strength of Nova – our exclusive technology platform.',
+    id: 'design',
+    icon: faPaintBrush,
+    label: 'DESIGN',
+    title: 'Creative Design',
+    description: 'Stunning visual designs from UI/UX to print materials that communicate your brand essence. We craft aesthetically powerful designs that leave lasting impressions.',
   },
   {
-    id: 'difference',
-    icon: faUsers,
-    label: 'DIFFERENCE',
-    title: 'Team',
-    description: "We're more than just a marketing agency; we act as a part of your team, blending effortlessly with your other business functions to significantly enhance your profits without adding to your workload.",
+    id: 'brand',
+    icon: faBullhorn,
+    label: 'BRANDING',
+    title: 'Brand Building',
+    description: "Strategic brand development that positions you for success. We build cohesive brand identities that resonate with your audience and establish trust.",
   },
   {
-    id: 'analytics',
+    id: 'growth',
     icon: faChartLine,
-    label: 'ANALYTICS',
-    title: 'Growth',
-    description: 'Comprehensive digital marketing solutions designed to connect with your ideal audience effortlessly. We pinpoint weaknesses in your existing marketing approach and advise on necessary improvements and our methods before you even sign the contract.',
+    label: 'GROWTH',
+    title: 'Results',
+    description: 'Data-driven creative strategies that deliver measurable results. We combine creativity with analytics to ensure your investment drives real business growth.',
   },
 ];
 
@@ -42,13 +43,24 @@ const About = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-16"
+          className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
         >
-          <h2 className="text-4xl md:text-5xl font-light leading-tight tracking-tight">
-            About our
-            <br />
-            approach to work
-          </h2>
+          <div>
+            <h2 className="text-4xl md:text-5xl font-light leading-tight tracking-tight">
+              About our
+              <br />
+              approach to work
+            </h2>
+          </div>
+          <Link
+            to="/about"
+            className="inline-flex items-center gap-3 px-6 py-3 border border-text-inverse/30 rounded-full text-sm font-normal hover:bg-text-inverse hover:text-surface-dark transition-all duration-300"
+          >
+            Learn More About Us
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </Link>
         </motion.div>
 
         {/* Category Labels Row */}
@@ -59,7 +71,7 @@ const About = () => {
           transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mb-8 pb-6 border-b border-text-inverse/10"
         >
-          {categories.map((cat, index) => (
+          {categories.map((cat) => (
             <div key={cat.id} className="flex items-center gap-2">
               <span className="w-6 h-6 rounded border border-text-inverse/30 flex items-center justify-center">
                 <FontAwesomeIcon icon={cat.icon} className="w-3 h-3 text-text-inverse/70" />
