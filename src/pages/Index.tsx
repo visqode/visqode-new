@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
 import SelectedWorks from '@/components/SelectedWorks';
+import Portfolio from '@/components/Portfolio';
 import Services from '@/components/Services';
 import Tailormade from '@/components/Tailormade';
 import Contact from '@/components/Contact';
@@ -13,7 +14,7 @@ const Index = () => {
   useSmoothScroll();
 
   useEffect(() => {
-    document.title = 'Lustra Studio — Digital Agency';
+    document.title = 'Visqode — Creative Studio';
   }, []);
 
   return (
@@ -22,6 +23,7 @@ const Index = () => {
       <Hero />
       <About />
       <SelectedWorks />
+      <Portfolio />
       <Services />
       <Tailormade />
       <Contact />
