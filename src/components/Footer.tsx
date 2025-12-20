@@ -1,11 +1,29 @@
 import { motion } from 'framer-motion';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 
 const Footer = () => {
   const { scrollToTop } = useSmoothScroll();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHomePage = location.pathname === '/';
+
+  const handleLogoClick = () => {
+    if (isHomePage) {
+      scrollToTop();
+    } else {
+      navigate('/');
+    }
+  };
 
   const footerLinks = {
-    main: ['Home', 'About', 'Services', 'Contact'],
+    main: [
+      { label: 'Home', path: '/' },
+      { label: 'About', path: '/about' },
+      { label: 'Video Editing', path: '/video-editing' },
+      { label: 'Creative Design', path: '/creative-design' },
+      { label: 'Brand Building', path: '/brand-building' },
+    ],
     social: ['Instagram', 'Behance', 'Dribbble'],
   };
 
@@ -21,10 +39,10 @@ const Footer = () => {
           >
             <p className="label-sm mb-4">GET IN TOUCH</p>
             <a
-              href="mailto:HELLO@LUSTRA.STUDIO"
+              href="mailto:visqode@gmail.com"
               className="text-2xl md:text-4xl font-light hover:opacity-70 transition-opacity duration-300"
             >
-              HELLO@LUSTRA.STUDIO
+              visqode@gmail.com
             </a>
           </motion.div>
 
@@ -39,13 +57,13 @@ const Footer = () => {
               <p className="label-sm mb-4">NAVIGATION</p>
               <ul className="space-y-2">
                 {footerLinks.main.map((link) => (
-                  <li key={link}>
-                    <button
-                      onClick={link === 'Home' ? scrollToTop : undefined}
+                  <li key={link.label}>
+                    <Link
+                      to={link.path}
                       className="body-sm text-text-inverse/70 hover:text-text-inverse transition-colors duration-300"
                     >
-                      {link}
-                    </button>
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -80,10 +98,10 @@ const Footer = () => {
             ALL RIGHTS RESERVED 2025
           </p>
           <button
-            onClick={scrollToTop}
+            onClick={handleLogoClick}
             className="text-lg font-medium hover:opacity-70 transition-opacity duration-300"
           >
-            Lustra
+            Visqode
           </button>
         </motion.div>
       </div>

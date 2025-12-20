@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
@@ -7,17 +8,41 @@ import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 const Navbar = () => {
   const { scrollToTop, scrollToSection } = useSmoothScroll();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHomePage = location.pathname === '/';
 
   const navLinks = [
-    { label: 'About', id: 'about' },
-    { label: 'Spaces', id: 'works' },
-    { label: 'Locations', id: 'services' },
-    { label: 'Contact', id: 'contact' },
+    { label: 'About', id: 'about', path: '/about' },
+    { label: 'Works', id: 'works', path: '/#works' },
+    { label: 'Services', id: 'services', path: '/#services' },
+    { label: 'Contact', id: 'contact', path: '/#contact' },
   ];
 
-  const handleNavClick = (id: string) => {
-    scrollToSection(id);
+  const handleNavClick = (link: typeof navLinks[0]) => {
     setMobileMenuOpen(false);
+    
+    if (link.label === 'About') {
+      if (isHomePage) {
+        scrollToSection('about');
+      } else {
+        navigate('/about');
+      }
+    } else {
+      if (isHomePage) {
+        scrollToSection(link.id);
+      } else {
+        navigate(`/${link.path}`);
+      }
+    }
+  };
+
+  const handleLogoClick = () => {
+    if (isHomePage) {
+      scrollToTop();
+    } else {
+      navigate('/');
+    }
   };
 
   return (
@@ -31,10 +56,10 @@ const Navbar = () => {
         <div className="container flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <button
-            onClick={scrollToTop}
+            onClick={handleLogoClick}
             className="text-lg font-medium tracking-tight text-text-inverse hover:opacity-70 transition-opacity duration-300"
           >
-            Lustra
+            Visqode
           </button>
 
           {/* Desktop Navigation - Centered */}
@@ -42,7 +67,7 @@ const Navbar = () => {
             {navLinks.map((link) => (
               <button
                 key={link.id}
-                onClick={() => handleNavClick(link.id)}
+                onClick={() => handleNavClick(link)}
                 className="text-sm font-normal text-text-inverse/80 hover:text-text-inverse transition-colors duration-300"
               >
                 {link.label}
@@ -53,10 +78,10 @@ const Navbar = () => {
           {/* CTA Button */}
           <div className="flex items-center gap-4">
             <button
-              onClick={() => handleNavClick('contact')}
+              onClick={() => handleNavClick({ label: 'Contact', id: 'contact', path: '/#contact' })}
               className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 border border-text-inverse/30 text-text-inverse text-sm font-normal rounded-full transition-all duration-300 hover:bg-text-inverse hover:text-surface-dark"
             >
-              Book a Demo
+              Get in Touch
             </button>
 
             {/* Mobile Menu Toggle */}
@@ -87,7 +112,7 @@ const Navbar = () => {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.3, delay: index * 0.05 }}
-                  onClick={() => handleNavClick(link.id)}
+                  onClick={() => handleNavClick(link)}
                   className="text-left text-lg font-normal text-text-inverse/80 hover:text-text-inverse transition-colors duration-300 py-2"
                 >
                   {link.label}
@@ -97,10 +122,10 @@ const Navbar = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: navLinks.length * 0.05 }}
-                onClick={() => handleNavClick('contact')}
+                onClick={() => handleNavClick({ label: 'Contact', id: 'contact', path: '/#contact' })}
                 className="mt-4 w-full py-3 border border-text-inverse/30 text-text-inverse text-sm font-normal rounded-full transition-all duration-300 hover:bg-text-inverse hover:text-surface-dark"
               >
-                Book a Demo
+                Get in Touch
               </motion.button>
             </nav>
           </motion.div>
