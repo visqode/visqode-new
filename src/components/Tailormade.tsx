@@ -1,18 +1,46 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 const Tailormade = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const bgY = useTransform(scrollYProgress, [0, 1], ['-20%', '20%']);
+  const textY = useTransform(scrollYProgress, [0, 1], [60, -60]);
+  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.9, 1, 0.9]);
+
   return (
-    <section className="relative py-32 md:py-48 overflow-hidden">
-      {/* Background with gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-surface-dark via-surface-dark/95 to-surface-dark" />
+    <section ref={sectionRef} className="relative py-32 md:py-48 overflow-hidden">
+      {/* Background with parallax gradient overlay */}
+      <motion.div 
+        style={{ y: bgY }}
+        className="absolute inset-0 bg-gradient-to-b from-surface-dark via-surface-dark/95 to-surface-dark" 
+      />
       
-      {/* Decorative elements */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-text-inverse blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full bg-text-inverse blur-2xl" />
+      {/* Parallax decorative elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <motion.div 
+          style={{ y: useTransform(scrollYProgress, [0, 1], [100, -100]) }}
+          className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-text-inverse/10 blur-3xl" 
+        />
+        <motion.div 
+          style={{ y: useTransform(scrollYProgress, [0, 1], [-50, 50]) }}
+          className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full bg-text-inverse/5 blur-2xl" 
+        />
+        <motion.div 
+          style={{ y: useTransform(scrollYProgress, [0, 1], [80, -80]) }}
+          className="absolute top-1/2 right-1/3 w-48 h-48 rounded-full bg-text-inverse/5 blur-xl" 
+        />
       </div>
 
-      <div className="container relative z-10">
+      <motion.div 
+        style={{ y: textY, opacity, scale }}
+        className="container relative z-10"
+      >
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -40,7 +68,7 @@ const Tailormade = () => {
             </span>
           </motion.button>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 };

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import heroImage from '@/assets/hero-abstract.webp';
 
 const works = [
@@ -25,11 +25,19 @@ const works = [
 
 const SelectedWorks = () => {
   const [activeWork, setActiveWork] = useState(works[0].id);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const imageY = useTransform(scrollYProgress, [0, 1], [50, -50]);
 
   const activeItem = works.find((w) => w.id === activeWork) || works[0];
 
   return (
-    <section id="works" className="py-24 md:py-32 bg-surface-dark text-text-inverse">
+    <section ref={sectionRef} id="works" className="py-24 md:py-32 bg-surface-dark text-text-inverse overflow-hidden">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -46,7 +54,7 @@ const SelectedWorks = () => {
         </motion.div>
 
         <div className="grid lg:grid-cols-[1fr_auto] gap-8">
-          {/* Main Image & Content Area */}
+          {/* Main Image & Content Area with Parallax */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -55,16 +63,21 @@ const SelectedWorks = () => {
             className="relative aspect-square lg:aspect-[4/5] max-h-[600px] overflow-hidden bg-surface-light"
           >
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={activeItem.id}
-                src={activeItem.image}
-                alt={activeItem.title}
-                initial={{ opacity: 0, scale: 1.05 }}
+                style={{ y: imageY }}
+                initial={{ opacity: 0, scale: 1.1 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full h-full object-cover"
-              />
+                className="absolute inset-[-20%] w-[140%] h-[140%]"
+              >
+                <img
+                  src={activeItem.image}
+                  alt={activeItem.title}
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
             </AnimatePresence>
 
             {/* Content Overlay */}

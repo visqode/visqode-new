@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faStar } from '@fortawesome/free-solid-svg-icons';
 import heroImage from '@/assets/hero-abstract.webp';
@@ -17,6 +18,17 @@ const serviceTags = [
 ];
 
 const Hero = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, 150]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0.3]);
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -41,7 +53,7 @@ const Hero = () => {
   } as const;
 
   return (
-    <section className="relative pt-20 md:pt-24 overflow-hidden bg-surface-dark">
+    <section ref={sectionRef} className="relative pt-20 md:pt-24 overflow-hidden bg-surface-dark">
       {/* Hero Card */}
       <div className="container py-8 md:py-12">
         <motion.div
@@ -56,7 +68,8 @@ const Hero = () => {
               variants={containerVariants}
               initial="hidden"
               animate="visible"
-              className="p-8 md:p-12 lg:p-16 flex flex-col justify-center"
+              style={{ y: textY }}
+              className="p-8 md:p-12 lg:p-16 flex flex-col justify-center relative z-10"
             >
               <motion.div variants={itemVariants}>
                 <h1 className="text-5xl md:text-6xl lg:text-7xl font-light leading-[0.95] tracking-tight text-text-primary mb-4">
@@ -84,8 +97,9 @@ const Hero = () => {
               </motion.div>
             </motion.div>
 
-            {/* Right Image */}
+            {/* Right Image with Parallax */}
             <motion.div
+              style={{ y: imageY, scale: imageScale }}
               initial={{ opacity: 0, scale: 1.05 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
@@ -104,6 +118,7 @@ const Hero = () => {
       {/* Bottom Statement - Dark Section */}
       <div className="bg-surface-dark">
         <motion.div
+          style={{ opacity }}
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
