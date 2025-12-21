@@ -83,7 +83,10 @@ const Hero = () => {
                 </div>
               </motion.div>
 
-              <motion.p variants={itemVariants} className="text-xs font-normal uppercase tracking-widest text-text-secondary mb-6">
+              <motion.p
+                variants={itemVariants}
+                className="text-xs font-normal uppercase tracking-widest text-text-secondary mb-6"
+              >
                 Creative Studio
               </motion.p>
 
@@ -125,23 +128,31 @@ const Hero = () => {
           className="container py-16 md:py-24"
         >
           <p className="text-3xl md:text-4xl lg:text-5xl font-light leading-tight tracking-tight text-text-inverse max-w-4xl italic">
-            Crafting visual experiences that captivate, inspire, and drive meaningful connections between brands and their audiences.
+            Crafting visual experiences that captivate, inspire, and drive meaningful connections
+            between brands and their audiences.
           </p>
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="flex items-center gap-4 mt-10"
           >
-            <span className="text-sm font-normal text-text-inverse/70">More About Us</span>
+            <span className="text-sm font-normal text-text-inverse/70">
+              <a href="/about">More About Us</a>
+            </span>
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               className="w-10 h-10 rounded-full bg-text-inverse text-surface-dark flex items-center justify-center"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"
+                />
               </svg>
             </motion.button>
           </motion.div>

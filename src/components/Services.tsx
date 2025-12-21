@@ -5,20 +5,23 @@ import heroImage from '@/assets/hero-abstract.png';
 const services = [
   {
     id: '01',
-    title: 'Marketing',
-    description: 'Full-funnel digital marketing services to reach your target audience without the overwhelm. We identify gaps in your current marketing strategy, then consult you on what you need and how we\'ll make it happen - all before the contract is signed.',
+    title: 'Video Editing',
+    description:
+      'Transforming your raw footage into compelling visual masterpieces. We handle everything from cuts to color grading, ensuring your video content stands out.',
     image: heroImage,
   },
   {
     id: '02',
-    title: 'Web Development',
-    description: 'Custom web solutions built with modern technologies. From responsive landing pages to complex web applications, we deliver scalable and maintainable code.',
+    title: 'Creative Design',
+    description:
+      'Bespoke designs that capture your brand essence. From digital products to marketing materials, we create visuals that resonate with your audience.',
     image: heroImage,
   },
   {
     id: '03',
-    title: 'Motion Graphics',
-    description: 'Engaging motion design that captures attention and communicates your message effectively. From brand animations to explainer videos.',
+    title: 'Brand Building',
+    description:
+      'Strategic brand development to position you as a market leader. We help define your voice, visuals, and values for maximum impact.',
     image: heroImage,
   },
 ];
@@ -32,7 +35,7 @@ const Services = () => {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12"
         >
@@ -49,7 +52,7 @@ const Services = () => {
               key={service.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
+              viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.6, delay: 0.1 * index, ease: [0.22, 1, 0.36, 1] }}
               className="border-t border-text-inverse/20"
             >
@@ -69,7 +72,12 @@ const Services = () => {
                   className="w-8 h-8 flex items-center justify-center"
                 >
                   <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.5}
+                      d="M12 4v16m8-8H4"
+                    />
                   </svg>
                 </motion.span>
               </button>
@@ -84,9 +92,7 @@ const Services = () => {
                     className="overflow-hidden"
                   >
                     <div className="grid md:grid-cols-2 gap-8 pb-8">
-                      <p className="body-sm text-text-inverse/70 max-w-lg">
-                        {service.description}
-                      </p>
+                      <p className="body-sm text-text-inverse/70 max-w-lg">{service.description}</p>
                       <div className="aspect-video rounded-lg overflow-hidden bg-surface-light">
                         <img
                           src={service.image}

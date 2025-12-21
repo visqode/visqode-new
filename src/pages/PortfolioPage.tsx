@@ -10,9 +10,10 @@ const categories = ['All', 'Video Editing', 'Creative Design', 'Brand Building']
 const PortfolioPage = () => {
   const [activeCategory, setActiveCategory] = useState('All');
 
-  const filteredStudies = activeCategory === 'All'
-    ? caseStudies
-    : caseStudies.filter((study) => study.category === activeCategory);
+  const filteredStudies =
+    activeCategory === 'All'
+      ? caseStudies
+      : caseStudies.filter((study) => study.category === activeCategory);
 
   return (
     <div className="min-h-screen bg-surface-dark text-text-inverse">
@@ -27,10 +28,10 @@ const PortfolioPage = () => {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-light leading-[0.95] tracking-tight mb-8">
-              Our Work
+              Insights
             </h1>
             <p className="text-xl md:text-2xl font-light text-text-inverse/70 max-w-3xl leading-relaxed">
-              A curated collection of our best projects, showcasing our expertise in video editing, 
+              A curated collection of our best projects, showcasing our expertise in video editing,
               creative design, and brand building.
             </p>
           </motion.div>
@@ -62,10 +63,7 @@ const PortfolioPage = () => {
       {/* Projects Grid */}
       <section className="py-16 md:py-24 border-t border-text-inverse/10">
         <div className="container">
-          <motion.div
-            layout
-            className="grid md:grid-cols-2 gap-8 md:gap-12"
-          >
+          <motion.div layout className="grid md:grid-cols-2 gap-8 md:gap-12">
             {filteredStudies.map((study, index) => (
               <motion.div
                 key={study.id}
@@ -75,26 +73,25 @@ const PortfolioPage = () => {
                 exit={{ opacity: 0, y: 20 }}
                 transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Link
-                  to={`/case-study/${study.slug}`}
-                  className="group block"
-                >
+                <Link to={`/insights/${study.slug}`} className="group block">
                   {/* Image Container */}
                   <div className="aspect-[16/10] bg-surface-light/5 mb-6 overflow-hidden relative">
                     <div className="absolute inset-0 bg-gradient-to-br from-text-inverse/5 to-text-inverse/20 flex items-center justify-center">
                       <span className="text-8xl font-light text-text-inverse/10">{study.id}</span>
                     </div>
-                    <motion.div
-                      className="absolute inset-0 bg-text-inverse/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    >
-                      <span className="text-surface-dark text-sm font-medium tracking-wider">VIEW PROJECT →</span>
+                    <motion.div className="absolute inset-0 bg-text-inverse/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                      <span className="text-surface-dark text-sm font-medium tracking-wider">
+                        VIEW PROJECT →
+                      </span>
                     </motion.div>
                   </div>
 
                   {/* Content */}
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
-                      <span className="text-xs font-medium text-text-inverse/50 tracking-wider">{study.category}</span>
+                      <span className="text-xs font-medium text-text-inverse/50 tracking-wider">
+                        {study.category}
+                      </span>
                       <span className="text-text-inverse/30">•</span>
                       <span className="text-xs text-text-inverse/50">{study.year}</span>
                     </div>

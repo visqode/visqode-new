@@ -2,11 +2,10 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import Contact from '@/components/Contact';
 import { getCaseStudyBySlug, caseStudies } from '@/data/caseStudies';
 import { useParallax } from '@/hooks/useParallax';
 
-const CaseStudyPage = () => {
+const InsightsPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const study = getCaseStudyBySlug(slug || '');
   const { ref: heroRef, y: heroY } = useParallax({ offset: 60 });
@@ -33,7 +32,9 @@ const CaseStudyPage = () => {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center gap-4 mb-6">
-              <span className="text-sm font-medium tracking-widest text-text-inverse/50">{study.category}</span>
+              <span className="text-sm font-medium tracking-widest text-text-inverse/50">
+                {study.category}
+              </span>
               <span className="text-text-inverse/30">•</span>
               <span className="text-sm text-text-inverse/50">{study.year}</span>
             </div>
@@ -67,22 +68,24 @@ const CaseStudyPage = () => {
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <h2 className="text-sm font-medium tracking-widest text-text-inverse/50 mb-6">OVERVIEW</h2>
-              <p className="text-2xl md:text-3xl font-light leading-relaxed">
-                {study.overview}
-              </p>
+              <h2 className="text-sm font-medium tracking-widest text-text-inverse/50 mb-6">
+                OVERVIEW
+              </h2>
+              <p className="text-2xl md:text-3xl font-light leading-relaxed">{study.overview}</p>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
-              <h2 className="text-sm font-medium tracking-widest text-text-inverse/50 mb-6">SERVICES</h2>
+              <h2 className="text-sm font-medium tracking-widest text-text-inverse/50 mb-6">
+                SERVICES
+              </h2>
               <ul className="space-y-3">
                 {study.services.map((service) => (
                   <li key={service} className="text-lg text-text-inverse/80">
@@ -102,25 +105,25 @@ const CaseStudyPage = () => {
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <h2 className="text-sm font-medium tracking-widest text-text-inverse/50 mb-6">THE CHALLENGE</h2>
-              <p className="text-lg text-text-inverse/70 leading-relaxed">
-                {study.challenge}
-              </p>
+              <h2 className="text-sm font-medium tracking-widest text-text-inverse/50 mb-6">
+                THE CHALLENGE
+              </h2>
+              <p className="text-lg text-text-inverse/70 leading-relaxed">{study.challenge}</p>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
-              <h2 className="text-sm font-medium tracking-widest text-text-inverse/50 mb-6">THE SOLUTION</h2>
-              <p className="text-lg text-text-inverse/70 leading-relaxed">
-                {study.solution}
-              </p>
+              <h2 className="text-sm font-medium tracking-widest text-text-inverse/50 mb-6">
+                THE SOLUTION
+              </h2>
+              <p className="text-lg text-text-inverse/70 leading-relaxed">{study.solution}</p>
             </motion.div>
           </div>
         </div>
@@ -132,20 +135,20 @@ const CaseStudyPage = () => {
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="text-sm font-medium tracking-widest text-text-inverse/50 mb-12"
           >
             THE RESULTS
           </motion.h2>
-          
+
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {study.results.map((result, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
+                viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
                 className="text-center md:text-left"
               >
@@ -163,7 +166,7 @@ const CaseStudyPage = () => {
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="max-w-4xl mx-auto text-center"
             >
@@ -182,7 +185,7 @@ const CaseStudyPage = () => {
         <div className="container">
           <div className="grid md:grid-cols-2 gap-8">
             <Link
-              to={`/case-study/${prevStudy.slug}`}
+              to={`/insights/${prevStudy.slug}`}
               className="group p-8 border border-text-inverse/10 hover:border-text-inverse/30 transition-colors duration-300"
             >
               <span className="text-sm text-text-inverse/50 block mb-2">← Previous</span>
@@ -191,7 +194,7 @@ const CaseStudyPage = () => {
               </span>
             </Link>
             <Link
-              to={`/case-study/${nextStudy.slug}`}
+              to={`/insights/${nextStudy.slug}`}
               className="group p-8 border border-text-inverse/10 hover:border-text-inverse/30 transition-colors duration-300 text-right"
             >
               <span className="text-sm text-text-inverse/50 block mb-2">Next →</span>
@@ -203,10 +206,9 @@ const CaseStudyPage = () => {
         </div>
       </section>
 
-      <Contact />
       <Footer />
     </div>
   );
 };
 
-export default CaseStudyPage;
+export default InsightsPage;
