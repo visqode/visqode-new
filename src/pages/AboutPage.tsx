@@ -8,25 +8,25 @@ const teamMembers = [
     id: 1,
     name: 'A. Mahin',
     role: 'Founder & CEO / Head of Product',
-    image: '',
+    image: '/mahin.jpg',
   },
   {
     id: 2,
     name: 'Yousuf',
     role: 'Senior UX/UI Designer',
-    image: '',
+    image: '/yousuf.jpg',
   },
   {
     id: 3,
     name: 'MD. Anas',
     role: 'No-Code Developer',
-    image: '',
+    image: '/anas.jpg',
   },
   {
     id: 4,
     name: 'Rehman',
     role: 'Brand Strategist',
-    image: '',
+    image: '/rehman.jpg',
   },
   {
     id: 5,
@@ -158,14 +158,22 @@ const AboutPage = () => {
                 className="group"
               >
                 <div className="aspect-[3/4] bg-surface-light/10 mb-4 overflow-hidden">
-                  <div className="w-full h-full bg-gradient-to-br from-text-inverse/5 to-text-inverse/10 flex items-center justify-center">
-                    <span className="text-4xl font-light text-text-inverse/20">
-                      {member.name
-                        .split(' ')
-                        .map((n) => n[0])
-                        .join('')}
-                    </span>
-                  </div>
+                  {member.image ? (
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-text-inverse/5 to-text-inverse/10 flex items-center justify-center">
+                      <span className="text-4xl font-light text-text-inverse/20">
+                        {member.name
+                          .split(' ')
+                          .map((n) => n[0])
+                          .join('')}
+                      </span>
+                    </div>
+                  )}
                 </div>
                 <h3 className="text-lg font-medium">{member.name}</h3>
                 <p className="text-sm text-text-inverse/50">{member.role}</p>
