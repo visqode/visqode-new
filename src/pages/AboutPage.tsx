@@ -1,65 +1,65 @@
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const teamMembers = [
   {
     id: 1,
-    name: 'A. Mahin',
-    role: 'Founder & CEO / Head of Product',
-    image: '/mahin.jpg',
+    name: "A. Mahin",
+    role: "Founder & CEO / Head of Product",
+    image: "/mahin.jpg",
   },
   {
     id: 2,
-    name: 'Yousuf',
-    role: 'Senior UX/UI Designer',
-    image: '/yousuf.jpg',
+    name: "Yousuf",
+    role: "Senior UX/UI Designer",
+    image: "/yousuf.jpg",
   },
   {
     id: 3,
-    name: 'MD. Anas',
-    role: 'No-Code Developer',
-    image: '/anas.jpg',
+    name: "MD. Anas",
+    role: "No-Code Developer",
+    image: "/anas.jpg",
   },
   {
     id: 4,
-    name: 'Rehman',
-    role: 'Brand Strategist',
-    image: '/rehman.jpg',
+    name: "Rehman",
+    role: "Brand Strategist",
+    image: "/rehman.jpg",
   },
   {
     id: 5,
-    name: 'Adnan',
-    role: 'Graphic Designer',
-    image: '',
+    name: "Adnan",
+    role: "Graphic Designer",
+    image: "",
   },
   {
     id: 6,
-    name: 'S. M. Pavel',
-    role: 'Business Strategist',
-    image: '',
+    name: "S. M. Pavel",
+    role: "Business Strategist",
+    image: "",
   },
 ];
 
 const whatWeDo = [
   {
-    title: 'Video Editing',
+    title: "Video Editing",
     description:
-      'Professional video editing and post-production that transforms raw footage into compelling visual stories.',
-    link: '/video-editing',
+      "Professional video editing and post-production that transforms raw footage into compelling visual stories.",
+    link: "/video-editing",
   },
   {
-    title: 'Creative Design',
+    title: "Creative Design",
     description:
-      'Stunning visual designs from UI/UX to print materials that communicate your brand essence.',
-    link: '/creative-design',
+      "Stunning visual designs from UI/UX to print materials that communicate your brand essence.",
+    link: "/creative-design",
   },
   {
-    title: 'Brand Building',
+    title: "Brand Building",
     description:
-      'Strategic brand development and identity creation that positions you for success.',
-    link: '/brand-building',
+      "Strategic brand development and identity creation that positions you for success.",
+    link: "/brand-building",
   },
 ];
 
@@ -80,8 +80,9 @@ const AboutPage = () => {
               We are Visqode
             </h1>
             <p className="text-xl md:text-2xl font-light text-text-inverse/70 max-w-3xl leading-relaxed">
-              A creative studio dedicated to crafting exceptional visual experiences. We blend
-              artistry with strategy to help brands tell their stories in the most compelling ways.
+              A creative studio dedicated to crafting exceptional visual
+              experiences. We blend artistry with strategy to help brands tell
+              their stories in the most compelling ways.
             </p>
           </motion.div>
         </div>
@@ -93,13 +94,16 @@ const AboutPage = () => {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
+            viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-light tracking-tight mb-4">What We Do</h2>
+            <h2 className="text-3xl md:text-4xl font-light tracking-tight mb-4">
+              What We Do
+            </h2>
             <p className="text-text-inverse/60 max-w-xl">
-              We specialize in three core areas that work together to elevate your brand.
+              We specialize in three core areas that work together to elevate
+              your brand.
             </p>
           </motion.div>
 
@@ -109,8 +113,12 @@ const AboutPage = () => {
                 key={item.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="group"
               >
                 <Link
@@ -137,13 +145,16 @@ const AboutPage = () => {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
+            viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-light tracking-tight mb-4">Our Team</h2>
+            <h2 className="text-3xl md:text-4xl font-light tracking-tight mb-4">
+              Our Team
+            </h2>
             <p className="text-text-inverse/60 max-w-xl">
-              A talented group of creatives, strategists, and technologists working together.
+              A talented group of creatives, strategists, and technologists
+              working together.
             </p>
           </motion.div>
 
@@ -153,11 +164,18 @@ const AboutPage = () => {
                 key={member.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="group"
               >
-                <div className="aspect-[3/4] bg-surface-light/10 mb-4 overflow-hidden">
+                <div
+                  style={{ width: "70%" }}
+                  className="aspect-[3/4] bg-surface-light/10 mb-4 overflow-hidden"
+                >
                   {member.image ? (
                     <img
                       src={member.image}
@@ -168,9 +186,9 @@ const AboutPage = () => {
                     <div className="w-full h-full bg-gradient-to-br from-text-inverse/5 to-text-inverse/10 flex items-center justify-center">
                       <span className="text-4xl font-light text-text-inverse/20">
                         {member.name
-                          .split(' ')
+                          .split(" ")
                           .map((n) => n[0])
-                          .join('')}
+                          .join("")}
                       </span>
                     </div>
                   )}

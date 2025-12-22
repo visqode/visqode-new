@@ -1,14 +1,18 @@
-import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { useSmoothScroll } from '@/hooks/useSmoothScroll';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBars, faXmark, faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faBars,
+  faXmark,
+  faChevronDown,
+} from "@fortawesome/free-solid-svg-icons";
 
 const services = [
-  { label: 'Video Editing', path: '/video-editing' },
-  { label: 'Creative Design', path: '/creative-design' },
-  { label: 'Brand Building', path: '/brand-building' },
+  { label: "Video Editing", path: "/video-editing" },
+  { label: "Creative Design", path: "/creative-design" },
+  { label: "Brand Building", path: "/brand-building" },
 ];
 
 const Navbar = () => {
@@ -19,17 +23,20 @@ const Navbar = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
-  const isHomePage = location.pathname === '/';
+  const isHomePage = location.pathname === "/";
 
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setServicesDropdownOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const handleNavClick = (path: string) => {
@@ -43,7 +50,7 @@ const Navbar = () => {
     if (isHomePage) {
       scrollToTop();
     } else {
-      navigate('/');
+      navigate("/");
     }
   };
 
@@ -74,7 +81,7 @@ const Navbar = () => {
           {/* Desktop Navigation - Centered */}
           <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
             <button
-              onClick={() => handleNavClick('/about')}
+              onClick={() => handleNavClick("/about")}
               className="text-sm font-normal text-text-inverse/80 hover:text-text-inverse transition-colors duration-300"
             >
               About
@@ -90,7 +97,7 @@ const Navbar = () => {
                 <FontAwesomeIcon
                   icon={faChevronDown}
                   className={`w-3 h-3 transition-transform duration-200 ${
-                    servicesDropdownOpen ? 'rotate-180' : ''
+                    servicesDropdownOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
@@ -118,18 +125,25 @@ const Navbar = () => {
               </AnimatePresence>
             </div>
 
-            <button
+            {/* <button
               onClick={() => handleNavClick('/insights')}
               className="text-sm font-normal text-text-inverse/80 hover:text-text-inverse transition-colors duration-300"
             >
               Insights
+            </button> */}
+
+            <button
+              onClick={() => handleNavClick("/pricing")}
+              className="text-sm font-normal text-text-inverse/80 hover:text-text-inverse transition-colors duration-300"
+            >
+              Pricing
             </button>
           </nav>
 
           {/* CTA Button */}
           <div className="flex items-center gap-4">
             <button
-              onClick={() => handleNavClick('/contact')}
+              onClick={() => handleNavClick("/contact")}
               className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 border border-text-inverse/30 text-text-inverse text-sm font-normal rounded-full transition-all duration-300 hover:bg-text-inverse hover:text-surface-dark"
             >
               Get in Touch
@@ -140,7 +154,10 @@ const Navbar = () => {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden w-10 h-10 flex items-center justify-center text-text-inverse"
             >
-              <FontAwesomeIcon icon={mobileMenuOpen ? faXmark : faBars} className="w-5 h-5" />
+              <FontAwesomeIcon
+                icon={mobileMenuOpen ? faXmark : faBars}
+                className="w-5 h-5"
+              />
             </button>
           </div>
         </div>
@@ -161,7 +178,7 @@ const Navbar = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: 0 }}
-                onClick={() => handleNavClick('/about')}
+                onClick={() => handleNavClick("/about")}
                 className="text-left text-lg font-normal text-text-inverse/80 hover:text-text-inverse transition-colors duration-300 py-2"
               >
                 About
@@ -180,7 +197,7 @@ const Navbar = () => {
                   <FontAwesomeIcon
                     icon={faChevronDown}
                     className={`w-4 h-4 transition-transform duration-200 ${
-                      mobileServicesOpen ? 'rotate-180' : ''
+                      mobileServicesOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
@@ -188,7 +205,7 @@ const Navbar = () => {
                   {mobileServicesOpen && (
                     <motion.div
                       initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
+                      animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.2 }}
                       className="overflow-hidden"
@@ -213,7 +230,7 @@ const Navbar = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: 0.05 }}
-                onClick={() => handleNavClick('/insights/case-studies')}
+                onClick={() => handleNavClick("/insights/case-studies")}
                 className="text-left text-lg font-normal text-text-inverse/80 hover:text-text-inverse transition-colors duration-300 py-2"
               >
                 Insights
@@ -223,7 +240,7 @@ const Navbar = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: 0.2 }}
-                onClick={() => handleNavClick('/contact')}
+                onClick={() => handleNavClick("/contact")}
                 className="mt-4 w-full py-3 border border-text-inverse/30 text-text-inverse text-sm font-normal rounded-full transition-all duration-300 hover:bg-text-inverse hover:text-surface-dark"
               >
                 Get in Touch
